@@ -14,6 +14,7 @@
                 <th>Judul</th>
                 <th>Pengarang</th>
                 <th>Penerbit</th>
+                <th>Kategori</th>
                 <th>Aksi</th>
             </tr>
         </thead>
@@ -23,6 +24,7 @@
                     <td>{{ $item->judul }}</td>
                     <td>{{ $item->pengarang }}</td>
                     <td>{{ $item->penerbit }}</td>
+                    <td>{{ $item->kategori ? $item->kategori->nama_kategori : '-' }}</td>
                     <td>
                         <a href="{{ route('buku.edit', $item->id) }}"><button>Edit</button></a>
                         <form action="{{ route('buku.destroy', $item->id) }}" method="POST" style="display:inline;">

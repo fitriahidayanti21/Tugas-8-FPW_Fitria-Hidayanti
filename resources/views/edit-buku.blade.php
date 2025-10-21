@@ -18,6 +18,16 @@
             <input type="text" name="penerbit" value="{{ $buku->penerbit }}">
         </div>
         <div>
+            <label>Kategori</label>
+            <select name="kategori_buku_id" required>
+                @foreach ($kategori as $k)
+                    <option value="{{ $k->id }}" {{ $buku->kategori_buku_id == $k->id ? 'selected' : '' }}>
+                        {{ $k->nama_kategori }}
+                    </option>
+                @endforeach
+            </select>
+        </div>
+        <div>
             <button type="submit">Update</button>
         </div>
     </form>

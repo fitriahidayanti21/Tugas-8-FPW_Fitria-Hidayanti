@@ -3,19 +3,21 @@
 namespace App\Http\Controllers;
 
 use App\Models\Buku;
+use App\Models\KategoriBuku;
 use Illuminate\Http\Request;
 
 class BukuController extends Controller
 {
     public function index()
     {
-        $buku = Buku::all();
+        $buku = Buku::with('kategori')->get();
         return view('buku', compact('buku'));
     }
 
     public function create()
     {
-        return view('tambah-buku');
+        $kategori = KategoriBuku::all();
+        return view('tambah-buku', compact('kategori'));
     }
 
     public function store(Request $request)
@@ -24,6 +26,7 @@ class BukuController extends Controller
             'judul' => 'required',
             'pengarang' => 'required',
             'penerbit' => 'required',
+            'kategori_buku_id' => 'required',
         ]);
 
         Buku::create($request->all());
@@ -33,7 +36,8 @@ class BukuController extends Controller
     public function edit($id)
     {
         $buku = Buku::findOrFail($id);
-        return view('edit-buku', compact('buku'));
+        $kategori = KategoriBuku::all();
+        return view('edit-buku', compact('buku', 'kategori'));
     }
 
     public function update(Request $request, $id)
@@ -42,6 +46,7 @@ class BukuController extends Controller
             'judul' => 'required',
             'pengarang' => 'required',
             'penerbit' => 'required',
+            'kategori_buku_id' => 'required',
         ]);
 
         $buku = Buku::findOrFail($id);
